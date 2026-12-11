@@ -1,15 +1,15 @@
-# beatthis-burn
+# beatthis-cli
 
 Beats and downbeats from audio using [Beat This!](https://github.com/CPJKU/beat_this) (Foscarin,
 Schlüter and Widmer, ISMIR 2024), reimplemented in [burn](https://burn.dev) on the CPU (flex
-backend) and packaged as a standalone `beatthis` CLI executable and Rust library.
+backend) and packaged as a standalone `beatthis-cli` CLI executable and Rust library.
 
 ## CLI usage
 
 ```bash
-beatthis --version
-beatthis --weights final0.ckpt --audio song.wav
-ffmpeg -i song.ogg -ac 1 -ar 22050 -f wav - | beatthis --weights final0.ckpt --audio -
+beatthis-cli --version
+beatthis-cli --weights final0.ckpt --audio song.wav
+ffmpeg -i song.ogg -ac 1 -ar 22050 -f wav - | beatthis-cli --weights final0.ckpt --audio -
 ```
 
 - `--weights <path>`: path to the released Beat This! PyTorch Lightning checkpoint (`final0.ckpt`).

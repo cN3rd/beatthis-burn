@@ -10,7 +10,7 @@ use std::io::BufReader;
 use std::path::Path;
 use std::time::Instant;
 
-use beatthis_burn::{Tracker, read_wav};
+use beatthis_cli::{Tracker, read_wav};
 
 #[expect(
     clippy::print_stdout,

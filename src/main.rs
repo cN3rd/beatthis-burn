@@ -1,19 +1,19 @@
 //! Standalone Beat This! beat tracker CLI.
 //!
 //! Usage:
-//! - `beatthis --version`
-//! - `beatthis --weights <checkpoint> --audio <wav-or-dash>`
+//! - `beatthis-cli --version`
+//! - `beatthis-cli --weights <checkpoint> --audio <wav-or-dash>`
 
 use std::ffi::OsString;
 use std::io::{self, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use beatthis_burn::{Mono, Tracker, read_wav};
+use beatthis_cli::{Mono, Tracker, read_wav};
 use serde::Serialize;
 
 /// Usage summary printed for `--help` and argument errors.
-const USAGE: &str = "usage: beatthis --weights <checkpoint> --audio <wav-or-dash>";
+const USAGE: &str = "usage: beatthis-cli --weights <checkpoint> --audio <wav-or-dash>";
 
 /// Parsed command-line action.
 #[derive(Debug, PartialEq, Eq)]
@@ -110,7 +110,7 @@ fn main() -> ExitCode {
     let mut stdout = io::stdout().lock();
     let mut stderr = io::stderr().lock();
     let result = match parse_args(std::env::args_os().skip(1)) {
-        Ok(Command::Version) => writeln!(stdout, "beatthis {}", env!("CARGO_PKG_VERSION"))
+        Ok(Command::Version) => writeln!(stdout, "beatthis-cli {}", env!("CARGO_PKG_VERSION"))
             .map_err(|why| why.to_string()),
         Ok(Command::Help) => writeln!(stdout, "{USAGE}").map_err(|why| why.to_string()),
         Ok(Command::Track { weights, audio }) => run_track(&weights, &audio, &mut stdout),

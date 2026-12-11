@@ -1,12 +1,12 @@
 [package]
-name = "beatthis-burn"
+name = "beatthis-cli"
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.100"
 
 [[bin]]
-name = "beatthis"
+name = "beatthis-cli"
 path = "src/main.rs"
 
 [dependencies]

@@ -50,11 +50,11 @@ dist:
     cargo build --locked --profile dist --config "$remap"
 
     id="$(cargo pkgid)"
-    name="beatthis-${id##*[#@]}-{{ os() }}-{{ arch() }}"
+    name="beatthis-cli-${id##*[#@]}-{{ os() }}-{{ arch() }}"
     folder="dist/$name"
     rm -rf "$folder"
     mkdir -p "$folder/licenses"
-    cp "target/dist/beatthis$exe" "$folder/beatthis$exe"
+    cp "target/dist/beatthis-cli$exe" "$folder/beatthis-cli$exe"
 
     {
         echo "commit $(git rev-parse HEAD)"
